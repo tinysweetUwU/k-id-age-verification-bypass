@@ -1,0 +1,117 @@
+# k-ID Age Verification Bypass
+
+[![Support](https://img.shields.io/discord/1557983883704795217?style=for-the-badge&logo=discord&logoColor=white&label=Support&color=5865F2)](https://discord.gg/wkwsthag5D)
+[![Status](https://img.shields.io/badge/Status-Working-success?style=for-the-badge)](https://discord.gg/wkwsthag5D)
+
+> Bot de Discord que completa automáticamente la **k-ID Age Verification**.
+
+**Idiomas:** [English](README.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Español](README.es.md)
+
+<a href="https://ko-fi.com/tinysweet"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" width="145" alt="Support me on Ko-fi"></a>
+
+---
+
+### Inicio rápido
+
+1. Únete al servidor de soporte → [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)
+2. Obtén una key (cómprala o gana en sorteo)
+3. Genera un enlace de verificación con el script
+4. Ve al canal de comandos y ejecuta los comandos
+5. El bot responde **Success** → revisa tu cuenta
+
+### Contacto & Key
+
+- Contacto: **`tinysweet._.`**
+- Comprar key: únete al servidor y envía DM a `tinysweet._.`
+- Key gratis: participa en los sorteos del servidor
+
+**Servidor de soporte:** [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)  
+**Canal de comandos:** [Haz clic aquí](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+### Planes disponibles
+
+| Plan         | Detalles                     |
+|--------------|------------------------------|
+| `trial`      | Usos limitados (1–3 veces)   |
+| `monthly`    | 30 días                      |
+| `lifetime`   | Permanente                   |
+
+> Actualmente soporta **Credit Card** y **AgeKey**.  
+> Otros métodos devolverán `Unsupported method`.
+
+### Requisitos
+
+- Discord Web: [discord.com/app](https://discord.com/app)
+- Navegador Chromium (Chrome / Edge / Brave) — Firefox también funciona
+- Consola (F12)
+
+### Uso
+
+**Paso 1 – Generar el enlace**
+
+1. Abre Discord en el navegador e inicia sesión con la cuenta que quieres verificar
+2. Pulsa **F12** → abre la pestaña **Console**
+3. Escribe `allow pasting` y pulsa Enter
+4. Pega el **script completo** (ver [English README](README.md) al final) y pulsa Enter
+5. Haz clic en el icono flotante → abre el panel
+6. Selecciona un método de verificación → haz clic en **Generate verification link**
+7. El enlace se copia automáticamente. Si no, haz clic en **Copy**
+
+![Generate verification link](panel%20generate%20link.png)
+
+**Paso 2 – Canjear tu key** *(salta si ya la canjeaste)*
+
+Ve al canal de comandos:  
+👉 [https://discord.com/channels/1557983883704795217/1558457990259155034](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+> Si ya tienes una key y ya ejecutaste `/redeem`, salta este paso.
+
+Ejecuta el comando:
+
+```
+/redeem key:tu-key-aqui
+```
+
+> Reemplaza `tu-key-aqui` por la key real que recibiste.
+
+![Redeem key](redeem%20key.png)
+
+**Paso 3 – Verificar el enlace**
+
+En el mismo canal, ejecuta:
+
+```
+/verify link:https://family.k-id.com/verify?token=...
+```
+
+![Verify link](verify%20link.png)
+
+**Paso 4 – Éxito**
+
+El bot responderá con un mensaje de éxito:
+
+![Success](success.png)
+
+### Métodos de verificación
+
+| Method ID | Título       | Vendor | Proveedor        |
+|-----------|--------------|--------|------------------|
+| 5         | Credit Card  | 1      | Provided by k-ID |
+| 3         | Video Selfie | 1      | Provided by k-ID |
+| 1         | ID Scan      | 1      | Provided by k-ID |
+| 10        | AgeKey       | 1      | Provided by k-ID |
+
+### Solución de problemas
+
+| Problema                             | Solución                                                                |
+|--------------------------------------|-------------------------------------------------------------------------|
+| Verification module unavailable      | Recarga la página y vuelve a ejecutar el script                         |
+| Request timed out after 20 seconds   | La API de Discord está lenta o bloqueada. Revisa la pestaña Network     |
+| Pegar bloqueado en la consola        | Escribe `allow pasting` primero                                         |
+| El icono no aparece                  | El script puede haber fallado. Revisa la consola                        |
+| El enlace se abre pero falla la verificación | El enlace está vinculado a la sesión. Genéralo desde la misma cuenta |
+| El bot dice "No active key"          | Ejecuta `/redeem` primero, o pide una key a `tinysweet._.`              |
+| El bot dice "Link expired"           | Genera un enlace nuevo y vuelve a hacer `/verify`                       |
+
+> El script completo está al final del [English README](README.md).
+```
