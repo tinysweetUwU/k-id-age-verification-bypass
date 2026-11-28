@@ -1,52 +1,48 @@
 # k-ID Age Verification Bypass
 
-[![Support](https://img.shields.io/discord/1557983883704795217?style=for-the-badge&logo=discord&logoColor=white&label=Support&color=5865F2)](https://discord.gg/tinysweet)
+[![Support](https://img.shields.io/discord/1557983883704795217?style=for-the-badge&logo=discord&logoColor=white&label=Support&color=5865F2)](https://discord.gg/wkwsthag5D)
 [![Browser](https://img.shields.io/badge/Browser%20Console-000000?style=for-the-badge&logo=googlechrome&logoColor=white)](#usage)
-[![Status](https://img.shields.io/badge/Status-Working-success?style=for-the-badge)](https://discord.gg/tinysweet)
+[![Status](https://img.shields.io/badge/Status-Working-success?style=for-the-badge)](https://discord.gg/wkwsthag5D)
 
-> Discord bot tự động hoàn thành **k-ID Age Verification** cho bạn.
+> Discord bot that automatically completes **k-ID Age Verification** for you.
 
-Join server → lấy key → generate link → bot verify giúp.  
-Khi thành công bot sẽ trả lời **`success`**.
+**Choose your language / Chọn ngôn ngữ / 选择语言 / 언어 선택 / 言語を選択 / Elige tu idioma:**
+
+[English](#english) · [Tiếng Việt](#tiếng-việt) · [中文](#中文) · [한국어](#한국어) · [日本語](#日本語) · [Español](#español)
 
 <a href="https://ko-fi.com/tinysweet"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" width="145" alt="Support me on Ko-fi"></a>
 
 ---
 
+## English
+
+### Quick Start
+
+1. Join the support server → [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)
+2. Get a key (buy or win giveaway)
+3. Generate a verification link with the script (see below)
+4. Go to the command channel and run the commands
+5. Bot replies **Success** → check your account
+
 ### Contact & Key
 
-- **Main Discord** `tinysweet_dev` đã bị ban → dùng backup: **`tinysweet._.`**
-- **Mua key**: vào server rồi DM `tinysweet._.`
-- **Lấy key free**: tham gia **giveaways** trong server
+- Contact: **`tinysweet._.`**
+- Buy key: join the server then DM `tinysweet._.`
+- Free key: participate in giveaways in the server
 
-**Support server:** [https://discord.gg/tinysweet](https://discord.gg/tinysweet)
+**Support server:** [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)  
+**Command channel:** [Click here to open](https://discord.com/channels/1557983883704795217/1558457990259155034)
 
----
+### Available Plans
 
-## Cách hoạt động
+| Plan       | Details                      |
+|------------|------------------------------|
+| `trial`    | Limited uses (1–3 times)     |
+| `monthly`  | 30 days                      |
+| `lifetime` | Permanent                    |
 
-1. Join server → [https://discord.gg/tinysweet](https://discord.gg/tinysweet)
-2. Lấy key (mua hoặc win giveaway)
-3. `/redeem <key>` (bind key vào tài khoản Discord)
-4. Dùng script bên dưới để **Generate verification link**
-5. Chạy `/verify <link>`
-6. Bot trả lời **`success`** → kiểm tra lại tài khoản
-
-### Gói hiện có
-
-| Plan       | Chi tiết                          |
-|------------|-----------------------------------|
-| `trial`    | Số lần verify giới hạn (1–3 lần)  |
-| `monthly`  | 30 ngày                           |
-| `lifetime` | Vĩnh viễn                         |
-
-> Hiện bot hỗ trợ **Credit Card** và **AgeKey**.  
-> Các phương thức khác sẽ báo `Unsupported method`.
-
----
-
-<details>
-<summary><b>English</b></summary>
+> Currently supports **Credit Card** and **AgeKey**.  
+> Other methods will return `Unsupported method`.
 
 ### Requirements
 
@@ -56,6 +52,8 @@ Khi thành công bot sẽ trả lời **`success`**.
 
 ### Usage
 
+**Step 1 – Generate the link**
+
 1. Open Discord in your browser and log in to the account you want verified
 2. Press **F12** → open the **Console** tab
 3. Type `allow pasting` and press Enter
@@ -63,8 +61,39 @@ Khi thành công bot sẽ trả lời **`success`**.
 5. Click the floating icon → open the panel
 6. Select a verification method → click **Generate verification link**
 7. The link is auto-copied. If not, click **Copy**
-8. In the support server: `/redeem <key>` → `/verify <link>`
-9. Wait for the bot to reply **`success`**
+
+![Generate verification link](panel%20generate%20link.png)
+
+**Step 2 – Redeem your key** *(skip if you already redeemed)*
+
+Go to the command channel:  
+👉 [https://discord.com/channels/1557983883704795217/1558457990259155034](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+> If you already have a key and already ran `/redeem`, skip this step.
+
+Run the command:
+
+```
+/redeem key:tinysweet-XXXX-XXXX-XXXX-XXXX
+```
+
+![Redeem key](redeem%20key.png)
+
+**Step 3 – Verify the link**
+
+In the same channel, run:
+
+```
+/verify link:https://family.k-id.com/verify?token=...
+```
+
+![Verify link](verify%20link.png)
+
+**Step 4 – Success**
+
+The bot will reply with a success message:
+
+![Success](success.png)
 
 ### Verification methods
 
@@ -77,40 +106,59 @@ Khi thành công bot sẽ trả lời **`success`**.
 
 The list is fetched live from Discord. The table above is the fallback if module discovery fails.
 
-### Technical notes
-
-- `webpackChunkdiscord_app.push(...)` grabs the webpack module registry
-- Module containing method list & link generator is found dynamically
-- `request(method, vendor)` returns an object with `verification_webview_url`
-- UI is injected into a Shadow DOM so Discord styles do not leak in
-- The bot submits the link server-side and polls k-ID status
-
 ### Troubleshooting
 
-| Problem                            | Fix                                                                      |
-|------------------------------------|--------------------------------------------------------------------------|
-| Verification module unavailable    | Reload the page and re-run the script. Discord rotated the module ID.    |
-| Request timed out after 20 seconds | Discord API slow or blocked. Check the Network tab.                      |
-| Paste blocked in console           | Type `allow pasting` first.                                              |
-| Icon does not appear               | Script may have thrown. Check the console for errors.                    |
-| Link opens but verification fails  | Link is session-bound. Generate from the same account you want verified. |
-| Bot says "No active key"           | Run `/redeem` first, or ask `tinysweet._.` for a key.                    |
-| Bot says "Link expired"            | Generate a fresh link and `/verify` again.                               |
-
-</details>
+| Problem                              | Fix                                                                      |
+|--------------------------------------|--------------------------------------------------------------------------|
+| Verification module unavailable      | Reload the page and re-run the script. Discord rotated the module ID.    |
+| Request timed out after 20 seconds   | Discord API slow or blocked. Check the Network tab.                      |
+| Paste blocked in console             | Type `allow pasting` first.                                              |
+| Icon does not appear                 | Script may have thrown. Check the console for errors.                    |
+| Link opens but verification fails    | Link is session-bound. Generate from the same account you want verified. |
+| Bot says "No active key"             | Run `/redeem` first, or ask `tinysweet._.` for a key.                    |
+| Bot says "Link expired"              | Generate a fresh link and `/verify` again.                               |
 
 ---
 
-<details>
-<summary><b>Tiếng Việt (chi tiết)</b></summary>
+## Tiếng Việt
+
+### Bắt đầu nhanh
+
+1. Join server hỗ trợ → [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)
+2. Lấy key (mua hoặc win giveaway)
+3. Dùng script để Generate verification link
+4. Vào kênh lệnh và chạy lệnh
+5. Bot trả lời **Success** → kiểm tra lại tài khoản
+
+### Liên hệ & Key
+
+- Liên hệ: **`tinysweet._.`**
+- Mua key: vào server rồi DM `tinysweet._.`
+- Lấy key free: tham gia **giveaways** trong server
+
+**Support server:** [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)  
+**Kênh nhập lệnh:** [Bấm vào đây để mở](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+### Gói hiện có
+
+| Plan       | Chi tiết                          |
+|------------|-----------------------------------|
+| `trial`    | Số lần verify giới hạn (1–3 lần)  |
+| `monthly`  | 30 ngày                           |
+| `lifetime` | Vĩnh viễn                         |
+
+> Hiện bot hỗ trợ **Credit Card** và **AgeKey**.  
+> Các phương thức khác sẽ báo `Unsupported method`.
 
 ### Yêu cầu
 
 - Discord Web: [discord.com/app](https://discord.com/app)
-- Trình duyệt Chromium (Chrome / Edge / Brave)
+- Trình duyệt Chromium (Chrome / Edge / Brave) — Firefox cũng dùng được
 - Console (F12)
 
-### Cách sử dụng chi tiết
+### Cách sử dụng
+
+**Bước 1 – Generate link**
 
 1. Mở Discord trên trình duyệt, đăng nhập tài khoản cần xác minh
 2. Nhấn **F12** → tab **Console**
@@ -119,8 +167,39 @@ The list is fetched live from Discord. The table above is the fallback if module
 5. Click icon nổi → mở panel
 6. Chọn phương thức → **Generate verification link**
 7. Link tự copy. Nếu không thì nhấn **Copy**
-8. Trong server: `/redeem <key>` → `/verify <link>`
-9. Đợi bot báo **`success`**
+
+![Generate verification link](panel%20generate%20link.png)
+
+**Bước 2 – Redeem key** *(bỏ qua nếu đã redeem rồi)*
+
+Vào kênh lệnh:  
+👉 [https://discord.com/channels/1557983883704795217/1558457990259155034](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+> Nếu bạn đã có key và đã chạy `/redeem` rồi thì **bỏ qua bước này**.
+
+Chạy lệnh:
+
+```
+/redeem key:tinysweet-XXXX-XXXX-XXXX-XXXX
+```
+
+![Redeem key](redeem%20key.png)
+
+**Bước 3 – Verify link**
+
+Trong cùng kênh, chạy:
+
+```
+/verify link:https://family.k-id.com/verify?token=...
+```
+
+![Verify link](verify%20link.png)
+
+**Bước 4 – Thành công**
+
+Bot sẽ trả lời thành công như sau:
+
+![Success](success.png)
 
 ### Phương thức xác minh
 
@@ -131,25 +210,305 @@ The list is fetched live from Discord. The table above is the fallback if module
 | 1         | ID Scan      | 1      | Provided by k-ID |
 | 10        | AgeKey       | 1      | Provided by k-ID |
 
-### Ghi chú kỹ thuật
-
-- Script tìm module webpack động (không hardcode ID cố định)
-- UI inject vào Shadow DOM
-- Bot xử lý link phía server và poll status của k-ID
-
 ### Xử lý sự cố
 
-| Vấn đề                             | Cách khắc phục                                      |
-|------------------------------------|-----------------------------------------------------|
-| Verification module unavailable    | Reload trang và chạy lại script                     |
-| Request timed out after 20 seconds | Kiểm tra Network tab                                |
-| Console chặn paste                 | Gõ `allow pasting` trước                            |
-| Icon không xuất hiện               | Xem lỗi trong console                               |
-| Link mở được nhưng verify thất bại | Generate từ đúng tài khoản cần xác minh             |
-| Bot báo "No active key"            | Chạy `/redeem` trước                                |
-| Bot báo "Link expired"             | Tạo link mới rồi `/verify` lại                      |
+| Vấn đề                               | Cách khắc phục                                                          |
+|--------------------------------------|-------------------------------------------------------------------------|
+| Verification module unavailable      | Reload trang và chạy lại script                                         |
+| Request timed out after 20 seconds   | Discord API chậm hoặc bị chặn. Kiểm tra tab Network                     |
+| Console chặn paste                   | Gõ `allow pasting` trước                                                |
+| Icon không xuất hiện                 | Script có thể bị lỗi. Kiểm tra console                                  |
+| Link mở được nhưng verify thất bại   | Link gắn với session. Generate từ đúng tài khoản cần xác minh           |
+| Bot báo "No active key"              | Chạy `/redeem` trước, hoặc hỏi `tinysweet._.` để lấy key                |
+| Bot báo "Link expired"               | Tạo link mới rồi `/verify` lại                                          |
 
-</details>
+---
+
+## 中文
+
+### 快速开始
+
+1. 加入支持服务器 → [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)
+2. 获取密钥（购买或参与抽奖）
+3. 运行 `/redeem <key>`
+4. 使用下方脚本生成验证链接
+5. 运行 `/verify <link>`
+6. 机器人回复 **`success`** → 检查你的账号
+
+### 联系与密钥
+
+- 联系方式：**`tinysweet._.`**
+- 购买密钥：加入服务器后私信 `tinysweet._.`
+- 免费密钥：参加服务器内的抽奖活动
+
+**支持服务器：** [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)  
+**命令频道：** [点击打开](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+### 可用套餐
+
+| 套餐         | 详情                     |
+|--------------|--------------------------|
+| `trial`      | 限制次数（1–3 次）       |
+| `monthly`    | 30 天                    |
+| `lifetime`   | 永久                     |
+
+> 目前支持 **Credit Card** 和 **AgeKey**。  
+> 其他方法会返回 `Unsupported method`。
+
+### 使用要求
+
+- Discord 网页版：[discord.com/app](https://discord.com/app)
+- Chromium 浏览器（Chrome / Edge / Brave）— Firefox 也可以
+- 控制台（F12）
+
+### 使用方法
+
+1. 在浏览器中打开 Discord 并登录需要验证的账号
+2. 按 **F12** → 打开 **Console** 标签
+3. 输入 `allow pasting` 并回车
+4. 粘贴**完整脚本**（README 底部可展开部分）并回车
+5. 点击浮动图标 → 打开面板
+6. 选择验证方式 → 点击 **Generate verification link**
+7. 链接会自动复制。如果没有，点击 **Copy**
+8. 在支持服务器中运行：`/redeem <key>` → `/verify <link>`
+9. 等待机器人回复 **`success`**
+
+### 验证方式
+
+| Method ID | 名称         | Vendor | 提供商           |
+|-----------|--------------|--------|------------------|
+| 5         | Credit Card  | 1      | Provided by k-ID |
+| 3         | Video Selfie | 1      | Provided by k-ID |
+| 1         | ID Scan      | 1      | Provided by k-ID |
+| 10        | AgeKey       | 1      | Provided by k-ID |
+
+### 故障排除
+
+| 问题                                 | 解决方法                                                                |
+|--------------------------------------|-------------------------------------------------------------------------|
+| Verification module unavailable      | 刷新页面并重新运行脚本                                                  |
+| Request timed out after 20 seconds   | Discord API 较慢或被阻止。检查 Network 标签                             |
+| 控制台阻止粘贴                       | 先输入 `allow pasting`                                                  |
+| 图标不出现                           | 脚本可能报错。检查控制台错误信息                                        |
+| 链接可以打开但验证失败               | 链接与会话绑定。请从需要验证的同一账号生成                              |
+| 机器人提示 "No active key"           | 先运行 `/redeem`，或向 `tinysweet._.` 索取密钥                          |
+| 机器人提示 "Link expired"            | 生成新链接后再次 `/verify`                                              |
+
+---
+
+## 한국어
+
+### 빠른 시작
+
+1. 지원 서버 참여 → [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)
+2. 키 받기 (구매 또는 경품 이벤트)
+3. `/redeem <key>` 실행
+4. 아래 스크립트로 인증 링크 생성
+5. `/verify <link>` 실행
+6. 봇이 **`success`** 라고 답변하면 → 계정 확인
+
+### 연락처 & 키
+
+- 연락처: **`tinysweet._.`**
+- 키 구매: 서버 참여 후 `tinysweet._.` 에게 DM
+- 무료 키: 서버 내 경품 이벤트 참여
+
+**지원 서버:** [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)  
+**명령 채널:** [여기 클릭](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+### 이용 가능한 플랜
+
+| 플랜         | 내용                        |
+|--------------|-----------------------------|
+| `trial`      | 제한된 횟수 (1–3회)         |
+| `monthly`    | 30일                        |
+| `lifetime`   | 영구                        |
+
+> 현재 **Credit Card** 와 **AgeKey** 를 지원합니다.  
+> 다른 방법은 `Unsupported method` 라고 표시됩니다.
+
+### 필요 사항
+
+- Discord 웹: [discord.com/app](https://discord.com/app)
+- Chromium 브라우저 (Chrome / Edge / Brave) — Firefox 도 가능
+- 콘솔 (F12)
+
+### 사용 방법
+
+1. 브라우저에서 Discord 를 열고 인증할 계정으로 로그인
+2. **F12** 누르기 → **Console** 탭 열기
+3. `allow pasting` 입력 후 Enter
+4. **전체 스크립트** (README 하단 접을 수 있는 부분) 붙여넣고 Enter
+5. 떠 있는 아이콘 클릭 → 패널 열기
+6. 인증 방법 선택 → **Generate verification link** 클릭
+7. 링크가 자동으로 복사됩니다. 안 되면 **Copy** 클릭
+8. 지원 서버에서: `/redeem <key>` → `/verify <link>`
+9. 봇이 **`success`** 라고 답할 때까지 기다리기
+
+### 인증 방법
+
+| Method ID | 제목         | Vendor | 제공자           |
+|-----------|--------------|--------|------------------|
+| 5         | Credit Card  | 1      | Provided by k-ID |
+| 3         | Video Selfie | 1      | Provided by k-ID |
+| 1         | ID Scan      | 1      | Provided by k-ID |
+| 10        | AgeKey       | 1      | Provided by k-ID |
+
+### 문제 해결
+
+| 문제                                 | 해결 방법                                                               |
+|--------------------------------------|-------------------------------------------------------------------------|
+| Verification module unavailable      | 페이지를 새로고침하고 스크립트를 다시 실행                              |
+| Request timed out after 20 seconds   | Discord API 가 느리거나 차단됨. Network 탭 확인                         |
+| 콘솔에서 붙여넣기 차단               | 먼저 `allow pasting` 입력                                               |
+| 아이콘이 나타나지 않음               | 스크립트에서 오류가 발생했을 수 있음. 콘솔 확인                         |
+| 링크는 열리지만 인증 실패            | 링크는 세션에 바인딩됨. 인증할 계정과 같은 계정에서 생성                |
+| 봇이 "No active key" 라고 함         | 먼저 `/redeem` 실행하거나 `tinysweet._.` 에게 키 요청                   |
+| 봇이 "Link expired" 라고 함          | 새 링크를 생성한 후 다시 `/verify`                                      |
+
+---
+
+## 日本語
+
+### クイックスタート
+
+1. サポートサーバーに参加 → [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)
+2. キーを取得（購入またはギブアウェイ）
+3. `/redeem <key>` を実行
+4. 下のスクリプトで認証リンクを生成
+5. `/verify <link>` を実行
+6. ボットが **`success`** と返信したら → アカウントを確認
+
+### 連絡先 & キー
+
+- 連絡先：**`tinysweet._.`**
+- キー購入：サーバーに参加後、`tinysweet._.` にDM
+- 無料キー：サーバー内のギブアウェイに参加
+
+**サポートサーバー：** [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)  
+**コマンドチャンネル：** [ここをクリック](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+### 利用可能なプラン
+
+| プラン       | 詳細                        |
+|--------------|-----------------------------|
+| `trial`      | 回数制限（1～3回）          |
+| `monthly`    | 30日間                      |
+| `lifetime`   | 永久                        |
+
+> 現在 **Credit Card** と **AgeKey** に対応しています。  
+> その他の方法は `Unsupported method` と表示されます。
+
+### 必要条件
+
+- Discord Web：[discord.com/app](https://discord.com/app)
+- Chromium ブラウザ（Chrome / Edge / Brave）— Firefox も可
+- コンソール（F12）
+
+### 使い方
+
+1. ブラウザで Discord を開き、認証したいアカウントでログイン
+2. **F12** を押す → **Console** タブを開く
+3. `allow pasting` と入力して Enter
+4. **スクリプト全体**（README 下部の折りたたみ部分）を貼り付けて Enter
+5. フローティングアイコンをクリック → パネルを開く
+6. 認証方法を選択 → **Generate verification link** をクリック
+7. リンクが自動でコピーされます。されない場合は **Copy** をクリック
+8. サポートサーバーで：`/redeem <key>` → `/verify <link>`
+9. ボットが **`success`** と返信するまで待つ
+
+### 認証方法
+
+| Method ID | タイトル     | Vendor | プロバイダー     |
+|-----------|--------------|--------|------------------|
+| 5         | Credit Card  | 1      | Provided by k-ID |
+| 3         | Video Selfie | 1      | Provided by k-ID |
+| 1         | ID Scan      | 1      | Provided by k-ID |
+| 10        | AgeKey       | 1      | Provided by k-ID |
+
+### トラブルシューティング
+
+| 問題                                 | 解決方法                                                                |
+|--------------------------------------|-------------------------------------------------------------------------|
+| Verification module unavailable      | ページを再読み込みしてスクリプトを再実行                                |
+| Request timed out after 20 seconds   | Discord API が遅い、またはブロックされている。Network タブを確認        |
+| コンソールで貼り付けがブロックされる | 先に `allow pasting` と入力                                             |
+| アイコンが表示されない               | スクリプトでエラーが発生した可能性あり。コンソールを確認                |
+| リンクは開けるが認証に失敗する       | リンクはセッションに紐づいています。認証したいアカウントと同じもので生成 |
+| ボットが "No active key" と表示      | 先に `/redeem` を実行するか、`tinysweet._.` にキーを依頼                |
+| ボットが "Link expired" と表示       | 新しいリンクを生成して再度 `/verify`                                    |
+
+---
+
+## Español
+
+### Inicio rápido
+
+1. Únete al servidor de soporte → [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)
+2. Obtén una key (cómprala o gana en sorteo)
+3. Ejecuta `/redeem <key>`
+4. Genera un enlace de verificación con el script de abajo
+5. Ejecuta `/verify <link>`
+6. El bot responde **`success`** → revisa tu cuenta
+
+### Contacto & Key
+
+- Contacto: **`tinysweet._.`**
+- Comprar key: únete al servidor y envía DM a `tinysweet._.`
+- Key gratis: participa en los sorteos del servidor
+
+**Servidor de soporte:** [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)  
+**Canal de comandos:** [Haz clic aquí](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+### Planes disponibles
+
+| Plan         | Detalles                     |
+|--------------|------------------------------|
+| `trial`      | Usos limitados (1–3 veces)   |
+| `monthly`    | 30 días                      |
+| `lifetime`   | Permanente                   |
+
+> Actualmente soporta **Credit Card** y **AgeKey**.  
+> Otros métodos devolverán `Unsupported method`.
+
+### Requisitos
+
+- Discord Web: [discord.com/app](https://discord.com/app)
+- Navegador Chromium (Chrome / Edge / Brave) — Firefox también funciona
+- Consola (F12)
+
+### Uso
+
+1. Abre Discord en el navegador e inicia sesión con la cuenta que quieres verificar
+2. Pulsa **F12** → abre la pestaña **Console**
+3. Escribe `allow pasting` y pulsa Enter
+4. Pega el **script completo** (sección desplegable al final del README) y pulsa Enter
+5. Haz clic en el icono flotante → abre el panel
+6. Selecciona un método de verificación → haz clic en **Generate verification link**
+7. El enlace se copia automáticamente. Si no, haz clic en **Copy**
+8. En el servidor de soporte: `/redeem <key>` → `/verify <link>`
+9. Espera a que el bot responda **`success`**
+
+### Métodos de verificación
+
+| Method ID | Título       | Vendor | Proveedor        |
+|-----------|--------------|--------|------------------|
+| 5         | Credit Card  | 1      | Provided by k-ID |
+| 3         | Video Selfie | 1      | Provided by k-ID |
+| 1         | ID Scan      | 1      | Provided by k-ID |
+| 10        | AgeKey       | 1      | Provided by k-ID |
+
+### Solución de problemas
+
+| Problema                             | Solución                                                                |
+|--------------------------------------|-------------------------------------------------------------------------|
+| Verification module unavailable      | Recarga la página y vuelve a ejecutar el script                         |
+| Request timed out after 20 seconds   | La API de Discord está lenta o bloqueada. Revisa la pestaña Network     |
+| Pegar bloqueado en la consola        | Escribe `allow pasting` primero                                         |
+| El icono no aparece                  | El script puede haber fallado. Revisa la consola                        |
+| El enlace se abre pero falla la verificación | El enlace está vinculado a la sesión. Genéralo desde la misma cuenta |
+| El bot dice "No active key"          | Ejecuta `/redeem` primero, o pide una key a `tinysweet._.`              |
+| El bot dice "Link expired"           | Genera un enlace nuevo y vuelve a hacer `/verify`                       |
 
 ---
 
@@ -659,7 +1018,7 @@ The list is fetched live from Discord. The table above is the fallback if module
                 .replace(/(?:GET|POST|PUT|PATCH|DELETE)\s+\/age-verification\/verify\/v\w+\s*\[\d{3}\]\s*:?\s*/i, '')
                 .trim();
             const detail = requestUrl
-                ? `${requestMethod.toUpperCase()} ${requestUrl}${statusCode != null ? ` [${statusCode}]` : ''}${cleanError ? ` — ${cleanError}` : ''}`
+                ? `${requestMethod.toUpperCase()} ${requestUrl}${statusCode != null ? ` [${statusCode}` : ''}${cleanError ? ` — ${cleanError}` : ''}`
                 : rawError.replace(/\/age-verification\/verify\/vxxx/gi, requestUrl || '');
             setStatus(detail, 'err');
             genBtn.classList.remove('success');
@@ -702,4 +1061,6 @@ The list is fetched live from Discord. The table above is the fallback if module
     setStatus(methodList.length + ' verification methods available');
     console.log('%c[Age Verification] Ready', 'color:#5865f2;font-weight:bold');
 })();
+```
+</details>
 ```
