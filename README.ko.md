@@ -1,0 +1,117 @@
+# k-ID Age Verification Bypass
+
+[![Support](https://img.shields.io/discord/1557983883704795217?style=for-the-badge&logo=discord&logoColor=white&label=Support&color=5865F2)](https://discord.gg/wkwsthag5D)
+[![Status](https://img.shields.io/badge/Status-Working-success?style=for-the-badge)](https://discord.gg/wkwsthag5D)
+
+> Discord 봇이 **k-ID Age Verification**을 자동으로 완료해 줍니다.
+
+**언어:** [English](README.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Español](README.es.md)
+
+<a href="https://ko-fi.com/tinysweet"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" width="145" alt="Support me on Ko-fi"></a>
+
+---
+
+### 빠른 시작
+
+1. 지원 서버 참여 → [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)
+2. 키 받기 (구매 또는 경품 이벤트)
+3. 스크립트로 인증 링크 생성
+4. 명령 채널에서 명령어 실행
+5. 봇이 **Success** 라고 답변하면 → 계정 확인
+
+### 연락처 & 키
+
+- 연락처: **`tinysweet._.`**
+- 키 구매: 서버 참여 후 `tinysweet._.` 에게 DM
+- 무료 키: 서버 내 경품 이벤트 참여
+
+**지원 서버:** [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)  
+**명령 채널:** [여기 클릭](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+### 이용 가능한 플랜
+
+| 플랜         | 내용                        |
+|--------------|-----------------------------|
+| `trial`      | 제한된 횟수 (1–3회)         |
+| `monthly`    | 30일                        |
+| `lifetime`   | 영구                        |
+
+> 현재 **Credit Card** 와 **AgeKey** 를 지원합니다.  
+> 다른 방법은 `Unsupported method` 라고 표시됩니다.
+
+### 필요 사항
+
+- Discord 웹: [discord.com/app](https://discord.com/app)
+- Chromium 브라우저 (Chrome / Edge / Brave) — Firefox 도 가능
+- 콘솔 (F12)
+
+### 사용 방법
+
+**1단계 – 링크 생성**
+
+1. 브라우저에서 Discord 를 열고 인증할 계정으로 로그인
+2. **F12** 누르기 → **Console** 탭 열기
+3. `allow pasting` 입력 후 Enter
+4. **전체 스크립트** ([English README](README.md) 하단) 붙여넣고 Enter
+5. 떠 있는 아이콘 클릭 → 패널 열기
+6. 인증 방법 선택 → **Generate verification link** 클릭
+7. 링크가 자동으로 복사됩니다. 안 되면 **Copy** 클릭
+
+![Generate verification link](panel%20generate%20link.png)
+
+**2단계 – 키 리딤** (이미 리딤했다면 건너뛰기)
+
+명령 채널로 이동:  
+👉 [https://discord.com/channels/1557983883704795217/1558457990259155034](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+> 이미 키가 있고 `/redeem` 을 실행했다면 이 단계를 건너뛰세요.
+
+명령어 실행:
+
+```
+/redeem key:당신의-키
+```
+
+> `당신의-키` 를 실제 받은 키로 바꾸세요.
+
+![Redeem key](redeem%20key.png)
+
+**3단계 – 링크 인증**
+
+같은 채널에서 실행:
+
+```
+/verify link:https://family.k-id.com/verify?token=...
+```
+
+![Verify link](verify%20link.png)
+
+**4단계 – 성공**
+
+봇이 성공 메시지를 보냅니다:
+
+![Success](success.png)
+
+### 인증 방법
+
+| Method ID | 제목         | Vendor | 제공자           |
+|-----------|--------------|--------|------------------|
+| 5         | Credit Card  | 1      | Provided by k-ID |
+| 3         | Video Selfie | 1      | Provided by k-ID |
+| 1         | ID Scan      | 1      | Provided by k-ID |
+| 10        | AgeKey       | 1      | Provided by k-ID |
+
+### 문제 해결
+
+| 문제                                 | 해결 방법                                                               |
+|--------------------------------------|-------------------------------------------------------------------------|
+| Verification module unavailable      | 페이지를 새로고침하고 스크립트를 다시 실행                              |
+| Request timed out after 20 seconds   | Discord API 가 느리거나 차단됨. Network 탭 확인                         |
+| 콘솔에서 붙여넣기 차단               | 먼저 `allow pasting` 입력                                               |
+| 아이콘이 나타나지 않음               | 스크립트에서 오류가 발생했을 수 있음. 콘솔 확인                         |
+| 링크는 열리지만 인증 실패            | 링크는 세션에 바인딩됨. 인증할 계정과 같은 계정에서 생성                |
+| 봇이 "No active key" 라고 함         | 먼저 `/redeem` 실행하거나 `tinysweet._.` 에게 키 요청                   |
+| 봇이 "Link expired" 라고 함          | 새 링크를 생성한 후 다시 `/verify`                                      |
+
+> 전체 스크립트는 [English README](README.md) 하단을 확인하세요.
+```

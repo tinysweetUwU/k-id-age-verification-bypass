@@ -1,0 +1,117 @@
+# k-ID Age Verification Bypass
+
+[![Support](https://img.shields.io/discord/1557983883704795217?style=for-the-badge&logo=discord&logoColor=white&label=Support&color=5865F2)](https://discord.gg/wkwsthag5D)
+[![Status](https://img.shields.io/badge/Status-Working-success?style=for-the-badge)](https://discord.gg/wkwsthag5D)
+
+> Discord 机器人自动帮你完成 **k-ID Age Verification**。
+
+**语言:** [English](README.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Español](README.es.md)
+
+<a href="https://ko-fi.com/tinysweet"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" width="145" alt="Support me on Ko-fi"></a>
+
+---
+
+### 快速开始
+
+1. 加入支持服务器 → [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)
+2. 获取密钥（购买或参与抽奖）
+3. 使用脚本生成验证链接
+4. 进入命令频道运行命令
+5. 机器人回复 **Success** → 检查你的账号
+
+### 联系与密钥
+
+- 联系方式：**`tinysweet._.`**
+- 购买密钥：加入服务器后私信 `tinysweet._.`
+- 免费密钥：参加服务器内的抽奖活动
+
+**支持服务器：** [https://discord.gg/wkwsthag5D](https://discord.gg/wkwsthag5D)  
+**命令频道：** [点击打开](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+### 可用套餐
+
+| 套餐         | 详情                     |
+|--------------|--------------------------|
+| `trial`      | 限制次数（1–3 次）       |
+| `monthly`    | 30 天                    |
+| `lifetime`   | 永久                     |
+
+> 目前支持 **Credit Card** 和 **AgeKey**。  
+> 其他方法会返回 `Unsupported method`。
+
+### 使用要求
+
+- Discord 网页版：[discord.com/app](https://discord.com/app)
+- Chromium 浏览器（Chrome / Edge / Brave）— Firefox 也可以
+- 控制台（F12）
+
+### 使用方法
+
+**步骤 1 – 生成链接**
+
+1. 在浏览器中打开 Discord 并登录需要验证的账号
+2. 按 **F12** → 打开 **Console** 标签
+3. 输入 `allow pasting` 并回车
+4. 粘贴**完整脚本**（见 [English README](README.md) 底部）并回车
+5. 点击浮动图标 → 打开面板
+6. 选择验证方式 → 点击 **Generate verification link**
+7. 链接会自动复制。如果没有，点击 **Copy**
+
+![Generate verification link](panel%20generate%20link.png)
+
+**步骤 2 – 兑换密钥**（如果已经兑换过可跳过）
+
+进入命令频道：  
+👉 [https://discord.com/channels/1557983883704795217/1558457990259155034](https://discord.com/channels/1557983883704795217/1558457990259155034)
+
+> 如果你已经有密钥并且已经运行过 `/redeem`，请跳过此步骤。
+
+运行命令：
+
+```
+/redeem key:你的密钥
+```
+
+> 将 `你的密钥` 替换为你实际收到的密钥。
+
+![Redeem key](redeem%20key.png)
+
+**步骤 3 – 验证链接**
+
+在同一频道运行：
+
+```
+/verify link:https://family.k-id.com/verify?token=...
+```
+
+![Verify link](verify%20link.png)
+
+**步骤 4 – 成功**
+
+机器人会回复成功消息：
+
+![Success](success.png)
+
+### 验证方式
+
+| Method ID | 名称         | Vendor | 提供商           |
+|-----------|--------------|--------|------------------|
+| 5         | Credit Card  | 1      | Provided by k-ID |
+| 3         | Video Selfie | 1      | Provided by k-ID |
+| 1         | ID Scan      | 1      | Provided by k-ID |
+| 10        | AgeKey       | 1      | Provided by k-ID |
+
+### 故障排除
+
+| 问题                                 | 解决方法                                                                |
+|--------------------------------------|-------------------------------------------------------------------------|
+| Verification module unavailable      | 刷新页面并重新运行脚本                                                  |
+| Request timed out after 20 seconds   | Discord API 较慢或被阻止。检查 Network 标签                             |
+| 控制台阻止粘贴                       | 先输入 `allow pasting`                                                  |
+| 图标不出现                           | 脚本可能报错。检查控制台错误信息                                        |
+| 链接可以打开但验证失败               | 链接与会话绑定。请从需要验证的同一账号生成                              |
+| 机器人提示 "No active key"           | 先运行 `/redeem`，或向 `tinysweet._.` 索取密钥                          |
+| 机器人提示 "Link expired"            | 生成新链接后再次 `/verify`                                              |
+
+> 完整脚本请查看 [English README](README.md) 底部。
+```
