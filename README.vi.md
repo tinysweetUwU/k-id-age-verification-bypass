@@ -716,7 +716,6 @@ Bot sẽ trả lời thành công như sau:
             genBtn.classList.remove('success');
             genBtn.classList.add('error');
             genBtn.querySelector('span').textContent = 'Try again';
-            }
         }
     };
 
