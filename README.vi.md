@@ -123,47 +123,128 @@ Bot sẽ trả lời thành công như sau:
     const existing = document.getElementById('age-verification-ui');
     if (existing) existing.remove();
 
-    const w = webpackChunkdiscord_app.push([[Symbol()], {}, r => r]);
-    webpackChunkdiscord_app.pop();
+    let w = null;
+    try {
+        w = webpackChunkdiscord_app.push([[Symbol('av')], {}, r => (w = r, r)]);
+        webpackChunkdiscord_app.pop();
+    } catch {}
+    if (typeof w !== 'function') throw new Error('webpack runtime unavailable');
 
-    function moduleExports(id) {
-        try { return w(id); } catch { return null; }
+    const sourceOf = fn => {
+        try { return Function.prototype.toString.call(fn); } catch { return ''; }
+    };
+
+    function discover() {
+        let rest = null;
+        let bestScore = -1;
+        let tokenGetter = null;
+        const paths = new Set();
+
+        for (const [id, factory] of Object.entries(w.m || {})) {
+            const source = sourceOf(factory);
+
+            if (source.includes('age-verification')) {
+                const re = /["'](\/[A-Za-z0-9@/._-]*age-verification\/[A-Za-z0-9/_-]+)["']/g;
+                let m;
+                while ((m = re.exec(source))) paths.add(m[1]);
+            }
+
+            if (!tokenGetter && source.includes('getSuspendedUserToken')) {
+                let exp;
+                try { exp = w(id); } catch {}
+                if (exp && typeof exp === 'object') {
+                    for (const value of Object.values(exp)) {
+                        if (value && typeof value === 'object' && typeof value.getSuspendedUserToken === 'function') {
+                            tokenGetter = () => value.getSuspendedUserToken();
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (source.includes('rejectWithError')) {
+                let exp;
+                try { exp = w(id); } catch {}
+                if (exp && typeof exp === 'object') {
+                    for (const value of Object.values(exp)) {
+                        if (!value || typeof value !== 'object') continue;
+                        if (typeof value.post !== 'function' || typeof value.get !== 'function') continue;
+                        const code = sourceOf(value.post);
+                        const score =
+                            (code.includes('rejectWithError') ? 3 : 0) +
+                            (code.includes('failImmediatelyWhenRateLimited') ? 2 : 0) +
+                            (code.includes('url') ? 2 : 0) +
+                            (code.includes('body') ? 1 : 0) +
+                            (code.includes('fetch') ? 1 : 0);
+                        if (score > bestScore) {
+                            bestScore = score;
+                            rest = value;
+                        }
+                    }
+                }
+            }
+        }
+
+        const all = [...paths];
+        const pick = test => all.find(test);
+        const verify =
+            pick(p => /\/verify\/v\d+$/.test(p)) ||
+            pick(p => /\/verify$/.test(p)) ||
+            pick(p => /verify/i.test(p));
+        const methods =
+            pick(p => /\/methods\/v\d+$/.test(p)) ||
+            pick(p => /\/methods$/.test(p)) ||
+            pick(p => /methods/i.test(p));
+        const suspendedMethods =
+            pick(p => /suspended/i.test(p) && /methods/i.test(p));
+        const suspendedVerify =
+            pick(p => /suspended/i.test(p) && /verify/i.test(p) && /v\d+$/.test(p));
+
+        if (!rest || !verify || !methods) {
+            throw new Error('Verification endpoints not found. Open the age verification dialog once, then run again.');
+        }
+
+        return { rest, verify, methods, suspendedMethods, suspendedVerify, tokenGetter, all };
     }
 
-    function findAgeApi() {
-        for (const [id, factory] of Object.entries(w.m || {})) {
-            const source = Function.prototype.toString.call(factory);
-            if (!source.includes('VERIFY_AGE_V2') ||
-                !source.includes('AGE_VERIFICATION_METHODS_LOAD_START')) continue;
+    async function loadMethods() {
+        const found = discover();
+        const token = found.tokenGetter ? found.tokenGetter() : null;
+        const useSuspended = Boolean(token && found.suspendedMethods);
+        const url = useSuspended ? found.suspendedMethods : found.methods;
+        const init = {
+            url,
+            rejectWithError: true,
+            failImmediatelyWhenRateLimited: true
+        };
+        if (useSuspended) init.body = { token };
 
-            const exports = moduleExports(id);
-            if (!exports || typeof exports !== 'object') continue;
-            const request = Object.values(exports).find(fn => {
-                if (typeof fn !== 'function' || fn.length !== 2) return false;
-                const code = Function.prototype.toString.call(fn);
-                return /method\s*:\s*[^,}]+/.test(code) &&
-                    /vendor\s*:\s*[^,}]+/.test(code);
-            });
-            const loadMethods = Object.values(exports).find(fn => {
-                if (typeof fn !== 'function' || fn.length !== 0) return false;
-                const code = Function.prototype.toString.call(fn);
-                return code.includes('AGE_VERIFICATION_METHODS_LOAD_START') &&
-                    code.includes('AGE_VERIFICATION_METHODS_LOAD_SUCCESS');
-            });
-            if (request) return { request, loadMethods, id };
-        }
-        return null;
+        const res = useSuspended ? await found.rest.post(init) : await found.rest.get(init);
+        const data = res && res.body ? res.body : {};
+        const raw = Array.isArray(data.methods)
+            ? data.methods
+            : (Array.isArray(data) ? data : []);
+
+        return raw.map(item => ({
+            method: item.method,
+            vendor: item.vendor,
+            title: item.title || item.name || `Method ${item.method}`,
+            by: item.provided_by || item.providedBy || 'Provided by k-ID'
+        })).filter(item => item.method != null && item.vendor != null);
     }
 
-    function findMethodGetters() {
-        const getters = [];
-        for (const [id, factory] of Object.entries(w.m || {})) {
-            const source = Function.prototype.toString.call(factory);
-            if (!source.includes('AGE_VERIFICATION_METHODS')) continue;
-            const getter = moduleExports(id)?.J;
-            if (typeof getter === 'function') getters.push(getter);
-        }
-        return getters;
+    async function requestVerification(method, vendor) {
+        const found = discover();
+        const token = found.tokenGetter ? found.tokenGetter() : null;
+        const useSuspended = Boolean(token && found.suspendedVerify);
+        const init = {
+            url: useSuspended ? found.suspendedVerify : found.verify,
+            body: useSuspended ? { token, method, vendor } : { method, vendor },
+            rejectWithError: true,
+            failImmediatelyWhenRateLimited: true
+        };
+        const res = await found.rest.post(init);
+        return res && res.body;
     }
 
     const defaultMethods = [
@@ -175,22 +256,19 @@ Bot sẽ trả lời thành công như sau:
     let methodList = defaultMethods;
     let selectedMethod = methodList.find(x => x.method === 5 && x.vendor === 1) || methodList[0];
 
-    const ageApi = findAgeApi();
-    const methodGetters = findMethodGetters();
-
     (async () => {
-        for (const getMethods of methodGetters) {
-            try {
-                const methods = await getMethods();
-                if (Array.isArray(methods) && methods.length) {
-                    methodList = methods;
-                    populateSelect();
-                    setStatus('Ready');
-                    return;
-                }
-            } catch {}
+        try {
+            const methods = await loadMethods();
+            if (Array.isArray(methods) && methods.length) {
+                methodList = methods;
+                populateSelect();
+                setStatus('Ready');
+                return;
+            }
+        } catch (e) {
+            console.error('[Age Verification] method load failed', e);
         }
-        try { ageApi?.loadMethods?.(); } catch {}
+        setStatus('Using default methods');
     })();
 
     const host = document.createElement('div');
@@ -593,10 +671,8 @@ Bot sẽ trả lời thành công như sau:
         urlInput.value = '';
         setStatus('Contacting Discord...');
         try {
-            const api = findAgeApi();
-            if (typeof api?.request !== 'function') throw new Error('Verification module unavailable');
             const res = await Promise.race([
-                api.request(selectedMethod.method, selectedMethod.vendor),
+                requestVerification(selectedMethod.method, selectedMethod.vendor),
                 new Promise((_, reject) => setTimeout(() => reject(new Error('Request timed out after 20 seconds')), 20000))
             ]);
             const link = res?.verification_webview_url;
@@ -613,24 +689,33 @@ Bot sẽ trả lời thành công như sau:
             console.log('[Age Verification]', res);
         } catch (e) {
             console.error('[Age Verification]', e);
-            const rawError = e?.message || String(e);
-            const requestUrl = e?.request?.url || e?.config?.url || e?.response?.url || e?.url || e?.path;
-            const requestMethod = e?.request?.method || e?.config?.method || e?.response?.config?.method || e?.method || 'POST';
-            const statusCode = e?.response?.status ?? e?.status ?? e?.statusCode;
-            const cleanError = rawError
-                .replace(/(?:GET|POST|PUT|PATCH|DELETE)\s+\/age-verification\/verify\/v\w+\s*\[\d{3}\]\s*:?\s*/i, '')
-                .trim();
-            const detail = requestUrl
-                ? `${requestMethod.toUpperCase()} ${requestUrl}${statusCode != null ? ` [${statusCode}` : ''}${cleanError ? ` — ${cleanError}` : ''}`
-                : rawError.replace(/\/age-verification\/verify\/vxxx/gi, requestUrl || '');
+
+            const raw = e?.message || String(e);
+            const url =
+                e?.request?.url || e?.config?.url ||
+                e?.response?.url || e?.response?.config?.url ||
+                e?.url || e?.path || '';
+            const method =
+                e?.request?.method || e?.config?.method ||
+                e?.response?.config?.method || e?.method || 'POST';
+            const statusFromText = raw.match(/\[(\d{3})\]/);
+            const status =
+                e?.response?.status ?? e?.status ?? e?.statusCode ??
+                (statusFromText ? Number(statusFromText[1]) : null);
+
+            let detail = raw;
+
+            if (url && !detail.includes(url)) {
+                detail = `${method.toUpperCase()} ${url}${detail ? ` — ${detail}` : ''}`;
+            }
+            if (status != null && !detail.includes(`[${status}]`)) {
+                detail = `${detail}${detail ? ' — ' : ''}[${status}]`;
+            }
+
             setStatus(detail, 'err');
             genBtn.classList.remove('success');
             genBtn.classList.add('error');
             genBtn.querySelector('span').textContent = 'Try again';
-        } finally {
-            genBtn.disabled = false;
-            if (!genBtn.classList.contains('error')) {
-                genBtn.querySelector('span').textContent = genBtn.classList.contains('success') ? 'Link generated' : 'Generate verification link';
             }
         }
     };
