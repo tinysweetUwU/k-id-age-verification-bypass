@@ -716,7 +716,6 @@ The bot will reply with a success message:
             genBtn.classList.remove('success');
             genBtn.classList.add('error');
             genBtn.querySelector('span').textContent = 'Try again';
-            }
         }
     };
 
