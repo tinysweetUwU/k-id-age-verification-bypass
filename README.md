@@ -467,7 +467,7 @@ The bot will reply with a success message:
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
         </svg>
-        <span>Generate verification link</span>`;
+        <span id="genLabel">Generate verification link</span>`;
 
     const urlFrame = document.createElement('div');
     urlFrame.id = 'urlFrame';
@@ -506,6 +506,8 @@ The bot will reply with a success message:
     panelEl.append(headEl, bodyEl);
     shadow.append(iconEl, panelEl);
 
+    const genLabel = shadow.querySelector('#genLabel');
+
     function methodName(item) {
         return item.by ? `${item.title} • ${item.by}` : item.title;
     }
@@ -543,7 +545,7 @@ The bot will reply with a success message:
                 methodTrigger.setAttribute('aria-expanded', 'false');
                 urlInput.value = '';
                 genBtn.classList.remove('success', 'error');
-                genBtn.querySelector('span').textContent = 'Generate verification link';
+                genLabel.textContent = 'Generate verification link';
                 setStatus('');
             });
             methodMenu.appendChild(option);
@@ -667,7 +669,7 @@ The bot will reply with a success message:
     genBtn.onclick = async () => {
         genBtn.classList.remove('error', 'success');
         genBtn.disabled = true;
-        genBtn.querySelector('span').textContent = 'Generating...';
+        genLabel.textContent = 'Generating...';
         urlInput.value = '';
         setStatus('Contacting Discord...');
         try {
@@ -679,6 +681,7 @@ The bot will reply with a success message:
             if (!link) throw new Error('Discord did not return a verification URL');
             genBtn.classList.remove('error');
             genBtn.classList.add('success');
+            genLabel.textContent = 'Link generated';
             urlInput.value = link;
             try {
                 await navigator.clipboard.writeText(link);
@@ -715,7 +718,12 @@ The bot will reply with a success message:
             setStatus(detail, 'err');
             genBtn.classList.remove('success');
             genBtn.classList.add('error');
-            genBtn.querySelector('span').textContent = 'Try again';
+            genLabel.textContent = 'Try again';
+        } finally {
+            genBtn.disabled = false;
+            if (!genBtn.classList.contains('error') && !genBtn.classList.contains('success')) {
+                genLabel.textContent = 'Generate verification link';
+            }
         }
     };
 
