@@ -706,10 +706,16 @@ The bot will reply with a success message:
                 e?.response?.status ?? e?.status ?? e?.statusCode ??
                 (statusFromText ? Number(statusFromText[1]) : null);
 
-            let detail = raw;
+            let detail = raw.replace(/\/age-verification\/verify\/vxxx/gi, '').trim();
 
-            if (url && !detail.includes(url)) {
-                detail = `${method.toUpperCase()} ${url}${detail ? ` — ${detail}` : ''}`;
+            const path = url ? (() => {
+                try { return new URL(url, location.href).pathname; }
+                catch { return url; }
+            })() : '';
+            const shortPath = path.replace(/^\/api\/v\d+/, '');
+
+            if (url && !detail.includes(url) && !detail.includes(shortPath)) {
+                detail = `${method.toUpperCase()} ${shortPath}${detail ? ` — ${detail}` : ''}`;
             }
             if (status != null && !detail.includes(`[${status}]`)) {
                 detail = `${detail}${detail ? ' — ' : ''}[${status}]`;
