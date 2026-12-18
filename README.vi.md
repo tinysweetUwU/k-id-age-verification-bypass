@@ -208,6 +208,7 @@ Bot sẽ trả lời thành công như sau:
     }
 
     async function loadMethods() {
+        if (forceMethods) return defaultMethods.slice();
         const found = discover();
         const token = found.tokenGetter ? found.tokenGetter() : null;
         const useSuspended = Boolean(token && found.suspendedMethods);
@@ -255,6 +256,7 @@ Bot sẽ trả lời thành công như sau:
     ];
     let methodList = defaultMethods;
     let selectedMethod = methodList.find(x => x.method === 5 && x.vendor === 1) || methodList[0];
+    let forceMethods = false;
 
     (async () => {
         try {
@@ -459,6 +461,12 @@ Bot sẽ trả lời thành công như sau:
     const methodCurrent = methodPicker.querySelector('#methodCurrent');
     const methodMenu = methodPicker.querySelector('#methodMenu');
 
+    const forceBtn = document.createElement('button');
+    forceBtn.id = 'forceBtn';
+    forceBtn.className = 'btn';
+    forceBtn.textContent = 'Show hidden methods';
+    forceBtn.style.cssText = 'width:100%;height:34px;margin-bottom:10px;background:#2b2d31;color:#dbdee1;font-size:12px';
+
     const genBtn = document.createElement('button');
     genBtn.id = 'genBtn';
     genBtn.className = 'btn';
@@ -502,11 +510,40 @@ Bot sẽ trả lời thành công như sau:
     statusMsg.id = 'statusMsg';
 
     actionsEl.append(copyBtn, openBtn);
-    bodyEl.append(methodLabel, methodPicker, genBtn, urlFrame, actionsEl, statusMsg);
+    bodyEl.append(methodLabel, methodPicker, forceBtn, genBtn, urlFrame, actionsEl, statusMsg);
     panelEl.append(headEl, bodyEl);
     shadow.append(iconEl, panelEl);
 
     const genLabel = shadow.querySelector('#genLabel');
+
+    forceBtn.onclick = async () => {
+        forceMethods = !forceMethods;
+        forceBtn.textContent = forceMethods ? 'Using hidden methods' : 'Show hidden methods';
+        forceBtn.style.background = forceMethods ? '#4e456f' : '#2b2d31';
+
+        if (forceMethods) {
+            methodList = defaultMethods.slice();
+            selectedMethod = methodList.find(x => x.method === 5 && x.vendor === 1) || methodList[0];
+            populateSelect();
+            setStatus('Hidden methods enabled');
+            return;
+        }
+
+        setStatus('Loading methods...');
+        try {
+            const methods = await loadMethods();
+            methodList = Array.isArray(methods) && methods.length ? methods : defaultMethods.slice();
+            selectedMethod = methodList.find(x => x.method === 5 && x.vendor === 1) || methodList[0];
+            populateSelect();
+            setStatus('Ready');
+        } catch (e) {
+            console.error('[Age Verification] method load failed', e);
+            methodList = defaultMethods.slice();
+            selectedMethod = methodList[0];
+            populateSelect();
+            setStatus('Using default methods', 'err');
+        }
+    };
 
     function methodName(item) {
         return item.by ? `${item.title} • ${item.by}` : item.title;
@@ -521,16 +558,7 @@ Bot sẽ trả lời thành công như sau:
             option.setAttribute('role', 'option');
             option.dataset.value = `${item.method}:${item.vendor}`;
             const title = item.title || `Method ${item.method}`;
-            const iconPath = /card|payment/i.test(title)
-                ? '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 10h18"/>'
-                : /selfie|video/i.test(title)
-                ? '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>'
-                : /id|scan|document/i.test(title)
-                ? '<path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'
-                : /agekey|age key/i.test(title)
-                ? '<circle cx="8.5" cy="8.5" r="4.5"/><path d="m12 12 8 8m-3-3 2-2m-5-1 2-2"/>'
-                : '<circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/>';
-            option.innerHTML = `<span class="methodIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg></span><span class="methodText"><strong></strong><small></small></span><svg class="methodCheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>`;
+            option.innerHTML = `<span class="methodText"><strong></strong><small></small></span>`;
             option.querySelector('strong').textContent = title;
             option.querySelector('.methodText small').textContent = item.by || '';
             option.addEventListener('click', () => {
