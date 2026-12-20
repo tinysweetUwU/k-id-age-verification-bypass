@@ -134,6 +134,61 @@ Bot sẽ trả lời thành công như sau:
         try { return Function.prototype.toString.call(fn); } catch { return ''; }
     };
 
+    function findLocaleStore() {
+        for (const [id, factory] of Object.entries(w.m || {})) {
+            const source = sourceOf(factory);
+            if (!source.includes('USER_SETTINGS_LOCALE_OVERRIDE')) continue;
+            let exp;
+            try { exp = w(id); } catch { continue; }
+            if (!exp || typeof exp !== 'object') continue;
+            for (const value of Object.values(exp)) {
+                if (value && typeof value === 'object' && 'locale' in value && 'systemLocale' in value) {
+                    return value;
+                }
+            }
+        }
+        return null;
+    }
+
+    function findLocaleOptions() {
+        const out = [];
+        for (const factory of Object.values(w.m || {})) {
+            const source = sourceOf(factory);
+            if (!source.includes('postgresLang') || !source.includes('"code":"en-US"')) continue;
+            const re = /"englishName":"([^"]+)","code":"([^"]+)"/g;
+            let m;
+            while ((m = re.exec(source))) {
+                let name = m[1];
+                try { name = JSON.parse(`"${name}"`); } catch {}
+                out.push({ code: m[2], name });
+            }
+            if (out.length) break;
+        }
+        return out;
+    }
+
+    function findDispatcher() {
+        let fallback = null;
+        for (const [id, factory] of Object.entries(w.m || {})) {
+            const source = sourceOf(factory);
+            const score =
+                (source.includes('persist') ? 3 : 0) +
+                (source.includes('addBreadcrumb') ? 2 : 0) +
+                (source.includes('mk') ? 1 : 0);
+            if (!score) continue;
+            let exp;
+            try { exp = w(id); } catch { continue; }
+            if (!exp || typeof exp !== 'object') continue;
+            for (const value of Object.values(exp)) {
+                if (!value || typeof value !== 'object') continue;
+                if (typeof value.dispatch !== 'function') continue;
+                if (typeof value.subscribe === 'function') return value;
+                if (!fallback) fallback = value;
+            }
+        }
+        return fallback;
+    }
+
     function discover() {
         let rest = null;
         let bestScore = -1;
@@ -143,8 +198,8 @@ Bot sẽ trả lời thành công như sau:
         for (const [id, factory] of Object.entries(w.m || {})) {
             const source = sourceOf(factory);
 
-            if (source.includes('age-verification')) {
-                const re = /["'](\/[A-Za-z0-9@/._-]*age-verification\/[A-Za-z0-9/_-]+)["']/g;
+            if (source.includes('age-verification') || source.includes('safety-hub')) {
+                const re = /["'](\/[A-Za-z0-9@/._-]*(?:age-verification|safety-hub)\/[A-Za-z0-9/_-]+)["']/g;
                 let m;
                 while ((m = re.exec(source))) paths.add(m[1]);
             }
@@ -198,7 +253,8 @@ Bot sẽ trả lời thành công như sau:
         const suspendedMethods =
             pick(p => /suspended/i.test(p) && /methods/i.test(p));
         const suspendedVerify =
-            pick(p => /suspended/i.test(p) && /verify/i.test(p) && /v\d+$/.test(p));
+            pick(p => /^\/safety-hub\/suspended\/request-verification\/v\d+$/.test(p)) ||
+            pick(p => /suspended/i.test(p) && /request-verification/i.test(p));
 
         if (!rest || !verify || !methods) {
             throw new Error('Verification endpoints not found. Open the age verification dialog once, then run again.');
@@ -268,7 +324,8 @@ Bot sẽ trả lời thành công như sau:
                 return;
             }
         } catch (e) {
-            console.error('[Age Verification] method load failed', e);
+            setStatus('Using default methods', 'err');
+            return;
         }
         setStatus('Using default methods');
     })();
@@ -319,24 +376,27 @@ Bot sẽ trả lời thành công như sau:
         #closeBtn:hover { background: #2b2d31; color: #fff; }
         #body { padding: 16px; }
         #methodLabel { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; color: #b5bac1; font-size: 12px; }
-        #methodPicker { position: relative; z-index: 10; margin-bottom: 10px; user-select: none; }
-        #methodPicker.open { z-index: 20; }
-        #methodTrigger {
+        #methodPicker, #localePicker { position: relative; z-index: 10; margin-bottom: 10px; user-select: none; }
+        #methodPicker.open, #localePicker.open { z-index: 20; }
+        #methodTrigger, #localeTrigger {
             width: 100%; height: 46px; padding: 0 13px; border: 1px solid #3f4147;
             border-radius: 11px; outline: none; background: #1e1f22; color: #f2f3f5;
             display: flex; align-items: center; justify-content: space-between;
             text-align: left; cursor: pointer; transition: border-color .15s, background .15s;
         }
-        #methodTrigger:hover, #methodPicker.open #methodTrigger { border-color: #5865f2; background: #24252a; }
-        #methodCurrent { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
-        #methodChevron { width: 16px; height: 16px; color: #949ba4; transition: transform .18s; flex: 0 0 auto; }
-        #methodPicker.open #methodChevron { transform: rotate(180deg); }
-        #methodMenu {
+        #methodTrigger:hover, #methodPicker.open #methodTrigger,
+        #localeTrigger:hover, #localePicker.open #localeTrigger { border-color: #5865f2; background: #24252a; }
+        #methodCurrent, #localeCurrent { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+        #methodChevron, #localeChevron { width: 16px; height: 16px; color: #949ba4; transition: transform .18s; flex: 0 0 auto; }
+        #methodPicker.open #methodChevron, #localePicker.open #localeChevron { transform: rotate(180deg); }
+        #methodMenu, #localeMenu {
             display: none; position: absolute; z-index: 5; top: calc(100% + 7px); left: 0; right: 0;
             max-height: 230px; overflow-y: auto; padding: 5px; border: 1px solid #3f4147;
             border-radius: 12px; background: #18191c; box-shadow: 0 14px 35px rgba(0,0,0,.5);
+            scrollbar-width: none; -ms-overflow-style: none;
         }
-        #methodPicker.open #methodMenu { display: block; }
+        #methodMenu::-webkit-scrollbar, #localeMenu::-webkit-scrollbar { display: none; width: 0; height: 0; }
+        #methodPicker.open #methodMenu, #localePicker.open #localeMenu { display: block; }
         .methodOption {
             width: 100%; min-height: 48px; padding: 7px 10px; border: 0; border-radius: 9px;
             display: flex; align-items: center; justify-content: flex-start; gap: 10px;
@@ -449,6 +509,98 @@ Bot sẽ trả lời thành công như sau:
         </svg>
         <span>Verification method</span>`;
 
+    const LOCALE_OPTIONS = [{ code: '', name: 'Default (no override)' }].concat(
+        findLocaleOptions().length
+            ? findLocaleOptions()
+            : [
+                { code: 'en-US', name: 'English, US' },
+                { code: 'vi', name: 'Vietnamese' }
+            ]
+    );
+
+    const localeStore = findLocaleStore();
+    const dispatcher = findDispatcher();
+    let originalLocale = null;
+    try { originalLocale = localeStore?.locale ?? null; } catch {}
+
+    const localePicker = document.createElement('div');
+    localePicker.id = 'localePicker';
+    localePicker.innerHTML = `
+        <button id="localeTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span id="localeCurrent">Default (no override)</span>
+            <svg id="localeChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="localeMenu" role="listbox" aria-label="Locale"></div>`;
+    const localeTrigger = localePicker.querySelector('#localeTrigger');
+    const localeCurrent = localePicker.querySelector('#localeCurrent');
+    const localeMenu = localePicker.querySelector('#localeMenu');
+
+    for (const item of LOCALE_OPTIONS) {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'methodOption';
+        option.setAttribute('role', 'option');
+        option.dataset.code = item.code;
+        option.innerHTML = `<span class="methodText"><strong></strong><small></small></span>`;
+        option.querySelector('strong').textContent = item.name;
+        option.querySelector('.methodText small').textContent = item.code || 'no override';
+        option.addEventListener('click', () => {
+            const code = item.code;
+            if (!code && originalLocale == null) {
+                localeCurrent.textContent = 'Default (no override)';
+                localeMenu.querySelectorAll('.methodOption').forEach(el => {
+                    const active = el === option;
+                    el.classList.toggle('active', active);
+                    el.setAttribute('aria-selected', String(active));
+                });
+                localePicker.classList.remove('open');
+                localeTrigger.setAttribute('aria-expanded', 'false');
+                setStatus('Locale: default', 'ok');
+                return;
+            }
+            try {
+                if (!dispatcher?.dispatch) throw new Error('dispatcher unavailable');
+                dispatcher.dispatch({
+                    type: 'USER_SETTINGS_LOCALE_OVERRIDE',
+                    locale: code || originalLocale
+                });
+                localeCurrent.textContent = code ? `${item.name} (${code})` : 'Default (no override)';
+                localeMenu.querySelectorAll('.methodOption').forEach(el => {
+                    const active = el === option;
+                    el.classList.toggle('active', active);
+                    el.setAttribute('aria-selected', String(active));
+                });
+                localePicker.classList.remove('open');
+                localeTrigger.setAttribute('aria-expanded', 'false');
+                setStatus(code ? `Locale: ${code}` : 'Locale: default', 'ok');
+            } catch (e) {
+                setStatus('Locale override failed', 'err');
+            }
+        });
+        localeMenu.appendChild(option);
+    }
+    const firstLocaleOption = localeMenu.querySelector('.methodOption');
+    if (firstLocaleOption) {
+        firstLocaleOption.classList.add('active');
+        firstLocaleOption.setAttribute('aria-selected', 'true');
+    }
+
+    localeTrigger.addEventListener('click', () => {
+        const open = !localePicker.classList.contains('open');
+        localePicker.classList.toggle('open', open);
+        localeTrigger.setAttribute('aria-expanded', String(open));
+    });
+    const closeLocale = () => {
+        localePicker.classList.remove('open');
+        localeTrigger.setAttribute('aria-expanded', 'false');
+    };
+    document.addEventListener('pointerdown', e => {
+        if (!host.contains(e.target)) closeLocale();
+    });
+    shadow.addEventListener('pointerdown', e => {
+        if (!localePicker.contains(e.target)) closeLocale();
+    });
+
     const methodPicker = document.createElement('div');
     methodPicker.id = 'methodPicker';
     methodPicker.innerHTML = `
@@ -510,7 +662,7 @@ Bot sẽ trả lời thành công như sau:
     statusMsg.id = 'statusMsg';
 
     actionsEl.append(copyBtn, openBtn);
-    bodyEl.append(methodLabel, methodPicker, forceBtn, genBtn, urlFrame, actionsEl, statusMsg);
+    bodyEl.append(methodLabel, localePicker, methodPicker, forceBtn, genBtn, urlFrame, actionsEl, statusMsg);
     panelEl.append(headEl, bodyEl);
     shadow.append(iconEl, panelEl);
 
@@ -537,7 +689,6 @@ Bot sẽ trả lời thành công như sau:
             populateSelect();
             setStatus('Ready');
         } catch (e) {
-            console.error('[Age Verification] method load failed', e);
             methodList = defaultMethods.slice();
             selectedMethod = methodList[0];
             populateSelect();
@@ -717,10 +868,8 @@ Bot sẽ trả lời thành công như sau:
             } catch {
                 setStatus('Verification link generated', 'ok');
             }
-            console.log('[Age Verification]', res);
+            console.log('[Age Verification] success: ' + link);
         } catch (e) {
-            console.error('[Age Verification]', e);
-
             const raw = e?.message || String(e);
             const url =
                 e?.request?.url || e?.config?.url ||
@@ -734,7 +883,14 @@ Bot sẽ trả lời thành công như sau:
                 e?.response?.status ?? e?.status ?? e?.statusCode ??
                 (statusFromText ? Number(statusFromText[1]) : null);
 
-            let detail = raw.replace(/\/age-verification\/verify\/vxxx/gi, '').trim();
+            let version = 'v2';
+            try {
+                const foundNow = discover();
+                const endpoint = foundNow.suspendedVerify || foundNow.verify || '';
+                const match = endpoint.match(/\/v(\d+)$/);
+                if (match) version = `v${match[1]}`;
+            } catch {}
+            let detail = raw.replace(/\/vxxx\b/gi, `/${version}`);
 
             const path = url ? (() => {
                 try { return new URL(url, location.href).pathname; }
@@ -749,6 +905,7 @@ Bot sẽ trả lời thành công như sau:
                 detail = `${detail}${detail ? ' — ' : ''}[${status}]`;
             }
 
+            console.error('[Age Verification] error: ' + detail);
             setStatus(detail, 'err');
             genBtn.classList.remove('success');
             genBtn.classList.add('error');
@@ -788,7 +945,6 @@ Bot sẽ trả lời thành công như sau:
 
     populateSelect();
     setStatus(methodList.length + ' verification methods available');
-    console.log('%c[Age Verification] Ready', 'color:#5865f2;font-weight:bold');
 })();
 ```
 </details>
