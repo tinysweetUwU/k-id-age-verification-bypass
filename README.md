@@ -483,7 +483,7 @@ The bot will reply with a success message:
     const iconEl = document.createElement('div');
     iconEl.id = 'icon';
     iconEl.innerHTML = '<img alt="">';
-    iconEl.querySelector('img').src = 'https://cdn.discordapp.com/icons/1557983883704795217/fe40ed3b5225f619bfed03c40d33d975.webp?size=80&quality=lossless';
+    iconEl.querySelector('img').src = 'https://cdn.discordapp.com/icons/1557983883704795217/0308188748cfab4df221e2c06c2ab993.webp?size=100&amp;quality=lossless';
 
     const panelEl = document.createElement('div');
     panelEl.id = 'panel';
