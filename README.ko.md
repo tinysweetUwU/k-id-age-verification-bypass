@@ -32,12 +32,18 @@
 
 | 플랜         | 내용                        |
 |--------------|-----------------------------|
-| `trial`      | 제한된 횟수 (1–3회)         |
-| `monthly`    | 30일                        |
-| `lifetime`   | 영구                        |
+| `trial`      | 24시간 (시간 제한)          |
+| `1 day`      | 1일                         |
+| `7 day`      | 7일                         |
+| `30 day`     | 30일                        |
+| `lifetime`   | 영구 (만료 없음)            |
 
-> 현재 **Credit Card** 와 **AgeKey** 를 지원합니다.  
-> 다른 방법은 `Unsupported method` 라고 표시됩니다.
+> 모든 플랜과 상세 내용은 웹사이트에서 확인: [https://tizenteam.xyz](https://tizenteam.xyz)
+
+> 현재 **Credit Card**, **AgeKey**, **ID Scan** 을 지원합니다.  
+> **ID Scan** 은 링크 생성 전에 패널 **Locale** 을 **Vietnamese (`vi`)** 로 선택하세요.  
+> **Credit Card** 및 **AgeKey** 는 **Locale** 을 **Default (no override)** 로 유지하면 됩니다.  
+> 다른 방법은 `Unsupported method` 로 표시됩니다.
 
 ### 필요 사항
 
@@ -54,8 +60,11 @@
 3. `allow pasting` 입력 후 Enter
 4. **전체 스크립트** ([English README](README.md) 하단) 붙여넣고 Enter
 5. 떠 있는 아이콘 클릭 → 패널 열기
-6. 인증 방법 선택 → **Generate verification link** 클릭
-7. 링크가 자동으로 복사됩니다. 안 되면 **Copy** 클릭
+6. 인증 방법 선택:
+   - **ID Scan**: 링크 생성 전 **Locale** 을 **Vietnamese (`vi`)** 로 선택
+   - **Credit Card** / **AgeKey**: **Locale** 을 **Default (no override)** 로 유지
+7. **Generate verification link** 클릭
+8. 링크가 자동으로 복사됩니다. 안 되면 **Copy** 클릭
 
 ![Generate verification link](panel%20generate%20link.png)
 
@@ -94,12 +103,14 @@
 
 ### 인증 방법
 
-| Method ID | 제목         | Vendor | 제공자           |
-|-----------|--------------|--------|------------------|
-| 5         | Credit Card  | 1      | Provided by k-ID |
-| 3         | Video Selfie | 1      | Provided by k-ID |
-| 1         | ID Scan      | 1      | Provided by k-ID |
-| 10        | AgeKey       | 1      | Provided by k-ID |
+| Method ID | 제목         | Vendor | 제공자           | 봇 지원 |
+|-----------|--------------|--------|------------------|---------|
+| 5         | Credit Card  | 1      | Provided by k-ID | 지원 (기본 locale) |
+| 3         | Video Selfie | 1      | Provided by k-ID | 미지원 |
+| 1         | ID Scan      | 1      | Provided by k-ID | 지원 (생성 전 **Vietnamese (`vi`)** 선택) |
+| 10        | AgeKey       | 1      | Provided by k-ID | 지원 (기본 locale) |
+
+플랜 및 상세:[https://tizenteam.xyz](https://tizenteam.xyz)
 
 ### 문제 해결
 

@@ -30,13 +30,19 @@
 
 ### 可用套餐
 
-| 套餐         | 详情                     |
-|--------------|--------------------------|
-| `trial`      | 限制次数（1–3 次）       |
-| `monthly`    | 30 天                    |
-| `lifetime`   | 永久                     |
+| 套餐       | 详情                     |
+|------------|--------------------------|
+| `trial`    | 24 小时（限时）          |
+| `1 day`    | 1 天                     |
+| `7 day`    | 7 天                     |
+| `30 day`   | 30 天                    |
+| `lifetime` | 永久有效                 |
 
-> 目前支持 **Credit Card** 和 **AgeKey**。  
+> 所有套餐与详情请查看网站：[https://tizenteam.xyz](https://tizenteam.xyz)
+
+> 目前支持 **Credit Card**、**AgeKey** 和 **ID Scan**。  
+> 使用 **ID Scan** 时，生成链接前请在面板 **Locale** 中选择 **Vietnamese (`vi`)**。  
+> 使用 **Credit Card** 和 **AgeKey** 时，保持 **Locale** 为 **Default (no override)**。  
 > 其他方法会返回 `Unsupported method`。
 
 ### 使用要求
@@ -54,8 +60,11 @@
 3. 输入 `allow pasting` 并回车
 4. 粘贴**完整脚本**（见 [English README](README.md) 底部）并回车
 5. 点击浮动图标 → 打开面板
-6. 选择验证方式 → 点击 **Generate verification link**
-7. 链接会自动复制。如果没有，点击 **Copy**
+6. 选择验证方式：
+   - **ID Scan**：生成链接前将 **Locale** 设为 **Vietnamese (`vi`)**
+   - **Credit Card** / **AgeKey**：保持 **Locale** 为 **Default (no override)**
+7. 点击 **Generate verification link**
+8. 链接会自动复制。如果没有，点击 **Copy**
 
 ![Generate verification link](panel%20generate%20link.png)
 
@@ -94,12 +103,14 @@
 
 ### 验证方式
 
-| Method ID | 名称         | Vendor | 提供商           |
-|-----------|--------------|--------|------------------|
-| 5         | Credit Card  | 1      | Provided by k-ID |
-| 3         | Video Selfie | 1      | Provided by k-ID |
-| 1         | ID Scan      | 1      | Provided by k-ID |
-| 10        | AgeKey       | 1      | Provided by k-ID |
+| Method ID | 名称         | Vendor | 提供商           | 机器人支持 |
+|-----------|--------------|--------|------------------|------------|
+| 5         | Credit Card  | 1      | Provided by k-ID | 支持（默认 locale） |
+| 3         | Video Selfie | 1      | Provided by k-ID | 不支持 |
+| 1         | ID Scan      | 1      | Provided by k-ID | 支持（生成前选 **Vietnamese (`vi`)**） |
+| 10        | AgeKey       | 1      | Provided by k-ID | 支持（默认 locale） |
+
+套餐与详情：[https://tizenteam.xyz](https://tizenteam.xyz)
 
 ### 故障排除
 

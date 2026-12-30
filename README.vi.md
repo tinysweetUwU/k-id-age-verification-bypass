@@ -32,11 +32,17 @@
 
 | Plan       | Chi tiết                          |
 |------------|-----------------------------------|
-| `trial`    | Số lần verify giới hạn (1–3 lần)  |
-| `monthly`  | 30 ngày                           |
-| `lifetime` | Vĩnh viễn                         |
+| `trial`    | 24 giờ (giới hạn thời gian)       |
+| `1 day`    | 1 ngày                            |
+| `7 day`    | 7 ngày                            |
+| `30 day`   | 30 ngày                           |
+| `lifetime` | Vĩnh viễn, không hết hạn          |
 
-> Hiện bot hỗ trợ **Credit Card** và **AgeKey**.  
+> Xem tất cả gói và chi tiết tại website: [https://tizenteam.xyz](https://tizenteam.xyz)
+
+> Hiện bot hỗ trợ **Credit Card**, **AgeKey** và **ID Scan**.  
+> Với **ID Scan**, chọn **Locale = Vietnamese (`vi`)** trong panel trước khi **Generate verification link**.  
+> Với **Credit Card** và **AgeKey**, giữ **Locale** ở **Default (no override)**.  
 > Các phương thức khác sẽ báo `Unsupported method`.
 
 ### Yêu cầu
@@ -54,8 +60,11 @@
 3. Gõ `allow pasting` rồi Enter
 4. Paste **toàn bộ script** (phần thu gọn cuối README) → Enter
 5. Click icon nổi → mở panel
-6. Chọn phương thức → **Generate verification link**
-7. Link tự copy. Nếu không thì nhấn **Copy**
+6. Chọn phương thức:
+   - **ID Scan**: chọn **Locale** là **Vietnamese (`vi`)** trước khi generate link
+   - **Credit Card** / **AgeKey**: giữ **Locale** ở **Default (no override)**
+7. Nhấn **Generate verification link**
+8. Link tự copy. Nếu không thì nhấn **Copy**
 
 ![Generate verification link](panel%20generate%20link.png)
 
@@ -94,12 +103,14 @@ Bot sẽ trả lời thành công như sau:
 
 ### Phương thức xác minh
 
-| Method ID | Tên          | Vendor | Nhà cung cấp     |
-|-----------|--------------|--------|------------------|
-| 5         | Credit Card  | 1      | Provided by k-ID |
-| 3         | Video Selfie | 1      | Provided by k-ID |
-| 1         | ID Scan      | 1      | Provided by k-ID |
-| 10        | AgeKey       | 1      | Provided by k-ID |
+| Method ID | Tên          | Vendor | Nhà cung cấp     | Bot hỗ trợ |
+|-----------|--------------|--------|------------------|------------|
+| 5         | Credit Card  | 1      | Provided by k-ID | Có (default locale) |
+| 3         | Video Selfie | 1      | Provided by k-ID | Không |
+| 1         | ID Scan      | 1      | Provided by k-ID | Có (chọn locale **Vietnamese (`vi`)** trước khi generate link) |
+| 10        | AgeKey       | 1      | Provided by k-ID | Có (default locale) |
+
+Xem gói và chi tiết: [https://tizenteam.xyz](https://tizenteam.xyz)
 
 ### Xử lý sự cố
 

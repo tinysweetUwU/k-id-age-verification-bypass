@@ -32,11 +32,17 @@
 
 | Plan         | Detalles                     |
 |--------------|------------------------------|
-| `trial`      | Usos limitados (1–3 veces)   |
-| `monthly`    | 30 días                      |
-| `lifetime`   | Permanente                   |
+| `trial`      | 24 horas (con límite de tiempo) |
+| `1 day`      | 1 día                        |
+| `7 day`      | 7 días                       |
+| `30 day`     | 30 días                      |
+| `lifetime`   | Permanente, sin caducidad    |
 
-> Actualmente soporta **Credit Card** y **AgeKey**.  
+> Consulta todos los planes y detalles en el sitio web: [https://tizenteam.xyz](https://tizenteam.xyz)
+
+> Actualmente soporta **Credit Card**, **AgeKey** e **ID Scan**.  
+> Para **ID Scan**, selecciona **Vietnamese (`vi`)** en **Locale** antes de generar el enlace.  
+> Para **Credit Card** y **AgeKey**, deja **Locale** en **Default (no override)**.  
 > Otros métodos devolverán `Unsupported method`.
 
 ### Requisitos
@@ -54,8 +60,11 @@
 3. Escribe `allow pasting` y pulsa Enter
 4. Pega el **script completo** (ver [English README](README.md) al final) y pulsa Enter
 5. Haz clic en el icono flotante → abre el panel
-6. Selecciona un método de verificación → haz clic en **Generate verification link**
-7. El enlace se copia automáticamente. Si no, haz clic en **Copy**
+6. Selecciona el método de verificación:
+   - **ID Scan**:establece **Locale** a **Vietnamese (`vi`)** antes de generar el enlace
+   - **Credit Card** / **AgeKey**: deja **Locale** en **Default (no override)**
+7. Haz clic en **Generate verification link**
+8. El enlace se copia automáticamente. Si no, haz clic en **Copy**
 
 ![Generate verification link](panel%20generate%20link.png)
 
@@ -94,12 +103,14 @@ El bot responderá con un mensaje de éxito:
 
 ### Métodos de verificación
 
-| Method ID | Título       | Vendor | Proveedor        |
-|-----------|--------------|--------|------------------|
-| 5         | Credit Card  | 1      | Provided by k-ID |
-| 3         | Video Selfie | 1      | Provided by k-ID |
-| 1         | ID Scan      | 1      | Provided by k-ID |
-| 10        | AgeKey       | 1      | Provided by k-ID |
+| Method ID | Título       | Vendor | Proveedor        | Soporte del bot |
+|-----------|--------------|--------|------------------|-----------------|
+| 5         | Credit Card  | 1      | Provided by k-ID | Sí (locale predeterminado) |
+| 3         | Video Selfie | 1      | Provided by k-ID | No |
+| 1         | ID Scan      | 1      | Provided by k-ID | Sí (elegir **Vietnamese (`vi`)** antes de generar) |
+| 10        | AgeKey       | 1      | Provided by k-ID | Sí (locale predeterminado) |
+
+Planes y detalles: [https://tizenteam.xyz](https://tizenteam.xyz)
 
 ### Solución de problemas
 
