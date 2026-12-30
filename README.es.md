@@ -101,6 +101,16 @@ El bot responderá con un mensaje de éxito:
 
 ![Success](success.png)
 
+### Guía en vídeo
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=c6zHyAJZEvM">
+    <img src="https://img.youtube.com/vi/c6zHyAJZEvM/maxresdefault.jpg" alt="Ver la guía completa paso a paso" width="720">
+  </a>
+</p>
+
+> Ver la guía completa paso a paso: [https://www.youtube.com/watch?v=c6zHyAJZEvM](https://www.youtube.com/watch?v=c6zHyAJZEvM)
+
 ### Métodos de verificación
 
 | Method ID | Título       | Vendor | Proveedor        | Soporte del bot |

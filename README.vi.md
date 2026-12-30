@@ -101,6 +101,16 @@ Bot sẽ trả lời thành công như sau:
 
 ![Success](success.png)
 
+### Video hướng dẫn
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=c6zHyAJZEvM">
+    <img src="https://img.youtube.com/vi/c6zHyAJZEvM/maxresdefault.jpg" alt="Xem video hướng dẫn chi tiết từng bước" width="720">
+  </a>
+</p>
+
+> Xem video hướng dẫn chi tiết từng bước: [https://www.youtube.com/watch?v=c6zHyAJZEvM](https://www.youtube.com/watch?v=c6zHyAJZEvM)
+
 ### Phương thức xác minh
 
 | Method ID | Tên          | Vendor | Nhà cung cấp     | Bot hỗ trợ |

@@ -101,6 +101,16 @@
 
 ![Success](success.png)
 
+### 视频教程
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=c6zHyAJZEvM">
+    <img src="https://img.youtube.com/vi/c6zHyAJZEvM/maxresdefault.jpg" alt="观看完整分步教程" width="720">
+  </a>
+</p>
+
+> 观看完整分步教程: [https://www.youtube.com/watch?v=c6zHyAJZEvM](https://www.youtube.com/watch?v=c6zHyAJZEvM)
+
 ### 验证方式
 
 | Method ID | 名称         | Vendor | 提供商           | 机器人支持 |
