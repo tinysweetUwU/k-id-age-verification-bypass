@@ -130,13 +130,26 @@ Xem gói và chi tiết: [https://tizenteam.xyz](https://tizenteam.xyz)
 | Bot báo "No active key"              | Chạy `/redeem` trước, hoặc hỏi `tinysweet._.` để lấy key                |
 | Bot báo "Link expired"               | Tạo link mới rồi `/verify` lại                                          |
 
-### Miễn trừ trách nhiệm & DMCA
+### Miễn trừ trách nhiệm
 
 Dự án là công cụ cộng đồng độc lập, **không liên kết, không được xác nhận hay bảo trợ bởi Discord, k-ID, Stripe, Veratad hoặc bất kỳ bên cung cấp nào**. Mọi tên, logo và nhãn hiệu thuộc về chủ sở hữu tương ứng.
 
-Phân phối **nguyên trạng**, không bảo hành dưới bất kỳ hình thức nào. Người dùng tự chịu trách nhiệm tuân thủ điều khoản và quy định của dịch vụ mình sử dụng.
+Nội dung được cung cấp **nguyên trạng**, không bảo hành dưới bất kỳ hình thức nào. Người dùng tự chịu trách nhiệm tuân thủ điều khoản và quy định của dịch vụ mình sử dụng.
 
-Nếu bạn là chủ quyền và cho rằng nội dung trong repository xâm phạm quyền của mình, liên hệ **`tinysweet._.`** trên Discord; nội dung sẽ được kiểm tra và gỡ nhanh chóng.
+### Thông báo DMCA và gỡ nội dung
+
+Miễn trừ trách nhiệm là lời khai về quyền sở hữu và không liên kết. Đó **không phải** thông báo DMCA. Theo 17 U.S.C. § 512(c)(3), chủ quyền hoặc người được ủy quyền gửi thông báo gỡ bằng văn bản để yêu cầu xóa nội dung bị cho là xâm phạm.
+
+Để gửi yêu cầu gỡ với repository này, liên hệ **`tinysweet._.`** trên Discord và kèm:
+
+- Chữ ký hoặc chữ ký điện tử của bạn
+- Xác định tác phẩm được bảo vệ
+- Đường dẫn chính xác của tệp hoặc nội dung trong repository
+- Thông tin liên hệ của bạn
+- Xác nhận bạn có niềm tin thiện chí rằng việc sử dụng không được cho phép
+- Xác nhận thông tin là chính xác và bạn có quyền hành động thay cho chủ quyền
+
+Yêu cầu hợp lệ sẽ được kiểm tra và xử lý nhanh chóng.
 
 ---
 

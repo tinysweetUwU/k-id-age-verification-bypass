@@ -132,12 +132,25 @@ Planes y detalles: [https://tizenteam.xyz](https://tizenteam.xyz)
 
 > El script completo está al final del [English README](README.md).
 
-### Aviso legal & DMCA
+### Aviso legal
 
 Este proyecto es una herramienta comunitaria independiente y **no está afiliado, respaldado ni vinculado a Discord, k-ID, Stripe, Veratad ni a ningún otro proveedor**. Todos los nombres, logotipos y marcas pertenecen a sus respectivos titulares.
 
-Se proporciona **tal cual**, sin garantía de ningún tipo. El usuario es responsable de cumplir los términos y normas de los servicios que utilice.
+El contenido se proporciona **tal cual**, sin garantía de ningún tipo. El usuario es responsable de cumplir los términos y normas de los servicios que utilice.
 
-Si eres titular de derechos y consideras que algún contenido de este repositorio infringe tus derechos, contacta con **`tinysweet._.`** en Discord; se revisará y retirará con prontitud.
+### Aviso DMCA y solicitud de retirada
+
+El aviso legal declara titularidad y falta de afiliación. **No es un aviso DMCA**. Según 17 U.S.C. § 512(c)(3), el titular de derechos o su representante autorizado envía una notificación escrita para solicitar la retirada de material presuntamente infractor.
+
+Para enviar una solicitud de retirada sobre este repositorio, contacta con **`tinysweet._.`** en Discord e incluye:
+
+- Tu firma o firma electrónica
+- Identificación de la obra protegida
+- La ruta exacta del archivo o contenido en este repositorio
+- Tus datos de contacto
+- Declaración de buena fe de que el uso no está autorizado
+- Declaración de que la información es exacta y de que tienes autorización para actuar en nombre del titular
+
+Las solicitudes válidas se revisarán y atenderán con prontitud.
 
 ```
