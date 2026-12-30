@@ -130,6 +130,14 @@ Plans and details: [https://tizenteam.xyz](https://tizenteam.xyz)
 | Bot says "No active key"             | Run `/redeem` first, or ask `tinysweet._.` for a key                     |
 | Bot says "Link expired"              | Generate a fresh link and `/verify` again                                |
 
+### Disclaimer & DMCA
+
+This project is an independent community tool and is **not affiliated with, endorsed by, or connected to Discord, k-ID, Stripe, Veratad, or any other provider**. All names, logos, and trademarks belong to their respective owners.
+
+Provided **as-is**, without warranty of any kind. You are responsible for following the applicable terms and rules of the services you use.
+
+If you are a rights holder and believe any material in this repository infringes your rights, contact **`tinysweet._.`** on Discord; it will be reviewed and removed promptly.
+
 ---
 
 <details>

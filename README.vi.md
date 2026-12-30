@@ -130,6 +130,14 @@ Xem gói và chi tiết: [https://tizenteam.xyz](https://tizenteam.xyz)
 | Bot báo "No active key"              | Chạy `/redeem` trước, hoặc hỏi `tinysweet._.` để lấy key                |
 | Bot báo "Link expired"               | Tạo link mới rồi `/verify` lại                                          |
 
+### Miễn trừ trách nhiệm & DMCA
+
+Dự án là công cụ cộng đồng độc lập, **không liên kết, không được xác nhận hay bảo trợ bởi Discord, k-ID, Stripe, Veratad hoặc bất kỳ bên cung cấp nào**. Mọi tên, logo và nhãn hiệu thuộc về chủ sở hữu tương ứng.
+
+Phân phối **nguyên trạng**, không bảo hành dưới bất kỳ hình thức nào. Người dùng tự chịu trách nhiệm tuân thủ điều khoản và quy định của dịch vụ mình sử dụng.
+
+Nếu bạn là chủ quyền và cho rằng nội dung trong repository xâm phạm quyền của mình, liên hệ **`tinysweet._.`** trên Discord; nội dung sẽ được kiểm tra và gỡ nhanh chóng.
+
 ---
 
 <details>

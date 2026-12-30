@@ -131,4 +131,13 @@ Planes y detalles: [https://tizenteam.xyz](https://tizenteam.xyz)
 | El bot dice "Link expired"           | Genera un enlace nuevo y vuelve a hacer `/verify`                       |
 
 > El script completo está al final del [English README](README.md).
+
+### Aviso legal & DMCA
+
+Este proyecto es una herramienta comunitaria independiente y **no está afiliado, respaldado ni vinculado a Discord, k-ID, Stripe, Veratad ni a ningún otro proveedor**. Todos los nombres, logotipos y marcas pertenecen a sus respectivos titulares.
+
+Se proporciona **tal cual**, sin garantía de ningún tipo. El usuario es responsable de cumplir los términos y normas de los servicios que utilice.
+
+Si eres titular de derechos y consideras que algún contenido de este repositorio infringe tus derechos, contacta con **`tinysweet._.`** en Discord; se revisará y retirará con prontitud.
+
 ```
