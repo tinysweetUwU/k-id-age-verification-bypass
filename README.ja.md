@@ -103,11 +103,7 @@
 
 ### 動画ガイド
 
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=c6zHyAJZEvM">
-    <img src="https://img.youtube.com/vi/c6zHyAJZEvM/maxresdefault.jpg" alt="詳細なステップバイステップガイドを見る" width="720">
-  </a>
-</p>
+[![詳細なステップバイステップ動画ガイド](https://img.youtube.com/vi/c6zHyAJZEvM/maxresdefault.jpg)](https://www.youtube.com/watch?v=c6zHyAJZEvM)
 
 > 詳細なステップバイステップガイドを見る: [https://www.youtube.com/watch?v=c6zHyAJZEvM](https://www.youtube.com/watch?v=c6zHyAJZEvM)
 

@@ -103,11 +103,7 @@ The bot will reply with a success message:
 
 ### Video Guide
 
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=c6zHyAJZEvM">
-    <img src="https://img.youtube.com/vi/c6zHyAJZEvM/maxresdefault.jpg" alt="Watch the full step-by-step guide" width="720">
-  </a>
-</p>
+[![Detailed step-by-step video guide](https://img.youtube.com/vi/c6zHyAJZEvM/maxresdefault.jpg)](https://www.youtube.com/watch?v=c6zHyAJZEvM)
 
 > Watch the full step-by-step guide: [https://www.youtube.com/watch?v=c6zHyAJZEvM](https://www.youtube.com/watch?v=c6zHyAJZEvM)
 

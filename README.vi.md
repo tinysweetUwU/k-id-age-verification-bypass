@@ -103,11 +103,7 @@ Bot sẽ trả lời thành công như sau:
 
 ### Video hướng dẫn
 
-<p align="center">
-  <a href="https://www.youtube.com/watch?v=c6zHyAJZEvM">
-    <img src="https://img.youtube.com/vi/c6zHyAJZEvM/maxresdefault.jpg" alt="Xem video hướng dẫn chi tiết từng bước" width="720">
-  </a>
-</p>
+[![Video hướng dẫn chi tiết từng bước](https://img.youtube.com/vi/c6zHyAJZEvM/maxresdefault.jpg)](https://www.youtube.com/watch?v=c6zHyAJZEvM)
 
 > Xem video hướng dẫn chi tiết từng bước: [https://www.youtube.com/watch?v=c6zHyAJZEvM](https://www.youtube.com/watch?v=c6zHyAJZEvM)
 
