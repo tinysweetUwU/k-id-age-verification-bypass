@@ -908,7 +908,21 @@ Valid requests will be reviewed and handled promptly.
             }
             console.log('[Age Verification] success: ' + link);
         } catch (e) {
-            const raw = e?.message || String(e);
+            const toText = value => {
+                if (value == null) return '';
+                if (typeof value === 'string') return value;
+                if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+                try { return JSON.stringify(value); } catch { return String(value); }
+            };
+            const body = e?.body ?? e?.response?.body ?? e?.data;
+            const bodyText = body ? toText(body) : '';
+            const messageText = typeof e?.message === 'string'
+                ? e.message
+                : (e instanceof Error ? (e.message || '') : '');
+            let raw = messageText || bodyText || toText(e);
+            if (messageText && bodyText && !raw.includes(bodyText)) {
+                raw = `${messageText} — ${bodyText}`;
+            }
             const url =
                 e?.request?.url || e?.config?.url ||
                 e?.response?.url || e?.response?.config?.url ||
@@ -919,7 +933,8 @@ Valid requests will be reviewed and handled promptly.
             const statusFromText = raw.match(/\[(\d{3})\]/);
             const status =
                 e?.response?.status ?? e?.status ?? e?.statusCode ??
-                (statusFromText ? Number(statusFromText[1]) : null);
+                (statusFromText ? Number(statusFromText[1])
+                    : (/retry_after/i.test(bodyText) ? 429 : null));
 
             let version = 'v2';
             try {
